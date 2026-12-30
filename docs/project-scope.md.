@@ -1,0 +1,76 @@
+# SGWTV – Mandi Mitra Annadata
+
+## 1. Project Vision
+
+SGWTV – Mandi Mitra Annadata is an agricultural market intelligence and farmer decision-support platform designed to help farmers make informed decisions about where and when to sell their agricultural produce.
+
+The initial focus is Maharashtra onion markets, with the architecture designed to support additional crops and states in the future.
+
+## 2. Core Components
+
+### A. Market Data Pipeline
+Foundation for collecting, validating, processing and storing authentic agricultural market data.
+
+Reference project: MandiLens.
+
+### B. Market Comparison and Data Quality
+Compare mandi prices and inspect data completeness, freshness and reliability.
+
+Reference project: MandiLens.
+
+### C. Multi-State Agricultural Prediction
+Research and evaluate forecasting approaches that may generalise across agricultural markets.
+
+Reference project: Fasal Bhav.
+
+### D. Maharashtra Onion-Specific Forecasting
+Study and evaluate forecasting methods specifically for Maharashtra onion markets.
+
+Reference project: Mandi-Sense.
+
+### E. Model Combination Engine
+Our own implementation for evaluating and combining suitable forecasting models.
+
+### F. Net-Realisation Calculator
+Our own implementation to estimate the farmer's potential net proceeds after entered costs such as transport, handling and market charges.
+
+### G. Farmer-Oriented Decision Interface
+Our own interface to present market comparisons, estimates, forecasts and explanations in accessible language.
+
+## 3. Initial Scope
+
+- Initial crop: Onion.
+- Initial geography: Maharashtra.
+- Initial market focus: Selected Maharashtra mandis, to be finalised after data-source verification.
+- Initial forecast horizon: To be established through validation.
+- Languages: English and Marathi initially.
+
+## 4. Data Integrity Principles
+
+- Use authentic, traceable data sources.
+- Record source, retrieval date and relevant dataset metadata.
+- Never present fabricated values as real agricultural market data.
+- Clearly distinguish observed data, user-entered information, estimates and model predictions.
+- Report missing, stale or questionable data.
+- Preserve data provenance through processing.
+
+## 5. Model Evaluation Principles
+
+- Establish simple baseline models before complex models.
+- Use chronological training, validation and testing.
+- Prevent future-data leakage.
+- Evaluate models on comparable datasets and forecast horizons.
+- Report appropriate error metrics and uncertainty.
+- Do not claim accuracy without reproducible evidence.
+
+## 6. Open-Source Reuse Policy
+
+MandiLens, Fasal Bhav and Mandi-Sense are research and reference foundations.
+
+Before reusing code, inspect each repository's licence, dependencies, attribution requirements and data permissions.
+
+A public GitHub repository is not automatically permission to copy or redistribute its code.
+
+## 7. Development Philosophy
+
+Build incrementally, test every component, document decisions and preserve a clear distinction between a working prototype and a production-ready system.
