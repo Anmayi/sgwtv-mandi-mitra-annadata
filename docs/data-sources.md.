@@ -1,127 +1,167 @@
-# SGWTV – Mandi Mitra Annadata: Data Sources
+# SGWTV – Mandi Mitra Annadata: Market Intelligence & Market Access Data Strategy
 
-## 1. Purpose
+## 1. Module Responsibility
 
-This document records the authentic data sources that may be used by SGWTV – Mandi Mitra Annadata.
+This module is responsible for:
 
-No dataset will be treated as verified until its source, access method, coverage, update frequency and permitted usage have been checked.
+1. Agricultural mandi price intelligence.
+2. Historical market analysis and price forecasting.
+3. Mandi-to-mandi price comparison.
+4. Market supply and arrival analysis.
+5. Farmer-to-buyer and buyer-to-farmer discovery.
+6. Genuine produce listings and procurement enquiries.
+7. Estimated net-realisation calculations.
+8. Market-oriented decision support.
 
-## 2. Agricultural Market Data
+Weather-based crop advisory, agricultural awareness and weather-related farming recommendations belong to separate project modules.
 
-### 2.1 AGMARKNET
+## 2. Primary Data Categories
 
-Official portal: https://agmarknet.gov.in/
+### A. Mandi Price Data
 
-Purpose:
-- Daily agricultural commodity prices.
-- Market-wise price information.
-- Commodity and variety information.
-- Historical market analysis, subject to availability.
+Preferred source: AGMARKNET and the Government of India's Open Government Data Platform.
 
-Verification required:
-- Actual data availability.
-- Maharashtra market coverage.
-- Onion data availability.
-- Historical coverage.
-- Update frequency.
-- Access method and usage permissions.
+Required fields, subject to source availability:
+- Observation date
+- State
+- District
+- Market
+- Commodity
+- Variety
+- Minimum price
+- Maximum price
+- Modal price
+- Price unit
 
-### 2.2 Open Government Data Platform
+### B. Market Arrivals and Supply Data
 
-Portal: https://www.data.gov.in/
+Preferred source: AGMARKNET and verified government agricultural market resources.
 
-Potential resource:
-Current daily prices of various commodities from various markets (mandis).
+Required fields:
+- Arrival date
+- Market
+- Commodity
+- Variety, where available
+- Arrival quantity
+- Arrival unit
+- Source and reporting date
 
-Catalogue:
-https://www.data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi
+### C. Buyer and Seller Data
 
-Verification required:
-- Exact resource and API availability.
-- Required API access credentials, if applicable.
-- Dataset update frequency.
-- Field definitions and units.
-- Historical data availability.
-- Attribution and reuse conditions.
+External discovery references:
+- e-NAM
+- APEDA Farmer Connect
+- SFAC
+- NAFPO
 
-## 3. Weather Data
+Our application will maintain its own operational records.
 
-Potential source:
-India Meteorological Department (IMD).
+Seller records:
+- Seller identity and verification status
+- Commodity and variety
+- Quantity available
+- Quality and grade
+- Location
+- Availability date
+- Expected price
+- Listing status
 
-Official website:
-https://mausam.imd.gov.in/
+Buyer records:
+- Buyer identity and verification status
+- Procurement requirements
+- Commodity and variety
+- Required quantity
+- Quality specifications
+- Delivery location
+- Required date
+- Offered price or price range
+- Enquiry and negotiation status
 
-Potential applications:
-- Weather context for agricultural analysis.
-- Rainfall and temperature features, if suitable historical observations are accessible.
+All contact information and marketplace activity must be collected and used with appropriate consent.
 
-No weather source will be integrated until its access conditions, geographic resolution and historical coverage are verified.
+### D. Mandi and Market Information
+
+Required information:
+- Mandi identity
+- Location and geographic coordinates
+- Market contact information
+- Market charges, where verified
+- Operating information
+- Available facilities
+
+### E. Transport and Net-Realisation Inputs
+
+Required information:
+- Origin and destination
+- Distance
+- Transport quotation or user-entered cost
+- Loading and unloading charges
+- Packaging costs
+- Applicable market charges
+- Other transaction expenses
+
+## 3. Forecasting Data Strategy
+
+Initial commodity: Onion.
+
+Initial geography: Maharashtra.
+
+Candidate experiments:
+1. Historical prices only.
+2. Prices and arrivals.
+3. Prices and seasonal patterns.
+4. Prices, arrivals and seasonal patterns.
+
+Weather variables are outside this module's initial scope.
 
 ## 4. Data Classification
 
-Every data item must be classified as one of the following:
+Every record must be classified as:
+- Officially sourced data
+- User-submitted data
+- Independently verified data
+- Calculated estimate
+- Model-generated prediction
+- Test-only data
 
-1. Officially sourced data.
-2. User-submitted data.
-3. Independently verified data.
-4. Calculated estimate.
-5. Model-generated prediction.
-6. Test-only data.
+## 5. Data Integrity
 
-These categories must never be mixed without clear labels.
+- Never fabricate real market prices.
+- Never create fake farmers, buyers, listings or enquiries.
+- Preserve source information and retrieval timestamps.
+- Distinguish actual prices from predicted prices.
+- Display stale or unavailable data honestly.
+- Do not treat a registered FPO as a verified active buyer or seller without additional verification.
+- Protect personal and commercial information.
 
-## 5. Data Provenance Requirements
+## 6. Model Evaluation
 
-For each imported dataset, record where available:
+- Use chronological training, validation and testing.
+- Compare against simple baseline models.
+- Prevent future-data leakage.
+- Evaluate on identical datasets and forecast horizons.
+- Report errors and uncertainty.
+- Retain experiment configurations and results.
 
-- Source name.
-- Source URL or resource identifier.
-- Retrieval date and time.
-- Original publication or observation date.
-- Commodity.
-- State.
-- District.
-- Market.
-- Variety.
-- Unit of measurement.
-- Price type.
-- Original file checksum.
-- Processing and transformation history.
+## 7. External Integration Policy
 
-## 6. Data Quality Checks
+Publicly accessible websites and datasets are not automatically unrestricted APIs.
 
-Before data is used for analysis:
+Before integration, verify:
+- Access method
+- API availability
+- Authentication requirements
+- Data licence
+- Attribution requirements
+- Personal data restrictions
+- Commercial usage permissions
 
-- Check missing values.
-- Check duplicate records.
-- Validate dates.
-- Validate price units.
-- Identify inconsistent market and commodity names.
-- Detect suspicious values for review.
-- Track stale data.
-- Preserve original source records.
+## 8. Excluded Responsibilities
 
-Suspicious records must be flagged, not silently changed or deleted.
+This module does not own:
+- Weather-based crop recommendations
+- Crop disease awareness
+- General farmer education
+- Weather-driven agricultural advisory
 
-## 7. Forecasting Data Requirements
-
-Forecasting datasets must use time-aware splits.
-
-Future observations must not leak into training or feature engineering.
-
-Each experiment must document:
-- Dataset version.
-- Training period.
-- Validation period.
-- Test period.
-- Forecast horizon.
-- Features used.
-- Model version.
-- Evaluation metrics.
-
-## 8. Important Restriction
-
-Until a source has been verified and successfully imported, SGWTV must not claim that the source is connected or that live data is available.
-
-All unverified sources remain candidates for integration.
+These responsibilities belong to other SGWTV modules.
