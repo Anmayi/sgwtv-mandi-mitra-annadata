@@ -1,0 +1,127 @@
+# SGWTV – Mandi Mitra Annadata: Data Sources
+
+## 1. Purpose
+
+This document records the authentic data sources that may be used by SGWTV – Mandi Mitra Annadata.
+
+No dataset will be treated as verified until its source, access method, coverage, update frequency and permitted usage have been checked.
+
+## 2. Agricultural Market Data
+
+### 2.1 AGMARKNET
+
+Official portal: https://agmarknet.gov.in/
+
+Purpose:
+- Daily agricultural commodity prices.
+- Market-wise price information.
+- Commodity and variety information.
+- Historical market analysis, subject to availability.
+
+Verification required:
+- Actual data availability.
+- Maharashtra market coverage.
+- Onion data availability.
+- Historical coverage.
+- Update frequency.
+- Access method and usage permissions.
+
+### 2.2 Open Government Data Platform
+
+Portal: https://www.data.gov.in/
+
+Potential resource:
+Current daily prices of various commodities from various markets (mandis).
+
+Catalogue:
+https://www.data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi
+
+Verification required:
+- Exact resource and API availability.
+- Required API access credentials, if applicable.
+- Dataset update frequency.
+- Field definitions and units.
+- Historical data availability.
+- Attribution and reuse conditions.
+
+## 3. Weather Data
+
+Potential source:
+India Meteorological Department (IMD).
+
+Official website:
+https://mausam.imd.gov.in/
+
+Potential applications:
+- Weather context for agricultural analysis.
+- Rainfall and temperature features, if suitable historical observations are accessible.
+
+No weather source will be integrated until its access conditions, geographic resolution and historical coverage are verified.
+
+## 4. Data Classification
+
+Every data item must be classified as one of the following:
+
+1. Officially sourced data.
+2. User-submitted data.
+3. Independently verified data.
+4. Calculated estimate.
+5. Model-generated prediction.
+6. Test-only data.
+
+These categories must never be mixed without clear labels.
+
+## 5. Data Provenance Requirements
+
+For each imported dataset, record where available:
+
+- Source name.
+- Source URL or resource identifier.
+- Retrieval date and time.
+- Original publication or observation date.
+- Commodity.
+- State.
+- District.
+- Market.
+- Variety.
+- Unit of measurement.
+- Price type.
+- Original file checksum.
+- Processing and transformation history.
+
+## 6. Data Quality Checks
+
+Before data is used for analysis:
+
+- Check missing values.
+- Check duplicate records.
+- Validate dates.
+- Validate price units.
+- Identify inconsistent market and commodity names.
+- Detect suspicious values for review.
+- Track stale data.
+- Preserve original source records.
+
+Suspicious records must be flagged, not silently changed or deleted.
+
+## 7. Forecasting Data Requirements
+
+Forecasting datasets must use time-aware splits.
+
+Future observations must not leak into training or feature engineering.
+
+Each experiment must document:
+- Dataset version.
+- Training period.
+- Validation period.
+- Test period.
+- Forecast horizon.
+- Features used.
+- Model version.
+- Evaluation metrics.
+
+## 8. Important Restriction
+
+Until a source has been verified and successfully imported, SGWTV must not claim that the source is connected or that live data is available.
+
+All unverified sources remain candidates for integration.
